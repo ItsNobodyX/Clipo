@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFD400">
+
+<title>CLIPO | Free AI Background Remover That Runs in Your Browser</title>
+<meta name="description" content="Remove image backgrounds free with CLIPO. An open source AI background remover that runs entirely in your browser: no uploads, no sign up, no watermark. Export a transparent PNG or JPEG in seconds.">
+<meta name="keywords" content="background remover, remove background from image free, ai background remover, transparent png maker, background remover no upload, offline background remover, open source background remover, remove bg in browser, clipo">
+<meta name="author" content="Nikhil Kumar (ItsNobodyX)">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://getclipo.netlify.app/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CLIPO">
+<meta property="og:url" content="https://getclipo.netlify.app/">
+<meta property="og:title" content="CLIPO | Remove any background, right in your browser">
+<meta property="og:description" content="Free, open source AI background remover. Your image is processed on your own device, never uploaded. Export a transparent PNG or JPEG in seconds.">
+<meta property="og:image" content="https://getclipo.netlify.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CLIPO browser background remover showing a portrait cut out onto a transparent checkerboard">
+<meta property="og:locale" content="en_IN">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CLIPO | Remove any background, right in your browser">
+<meta name="twitter:description" content="Free, open source AI background remover that runs 100% on your device. No uploads, no sign up, no watermark.">
+<meta name="twitter:image" content="https://getclipo.netlify.app/assets/og-image.png">
+
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+
+<link rel="preload" href="assets/fonts/sora-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dmsans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/poppins-800.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className += " js";</script>
+<link rel="stylesheet" href="css/styles.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://getclipo.netlify.app/#app",
+      "name": "CLIPO",
+      "url": "https://getclipo.netlify.app/",
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "Any modern web browser",
+      "browserRequirements": "Requires JavaScript and WebAssembly",
+      "description": "Free, open source AI background remover that runs entirely in the browser. Cut out a subject and export a transparent PNG or JPEG without uploading the image.",
+      "screenshot": "https://getclipo.netlify.app/assets/og-image.png",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "isAccessibleForFree": true,
+      "featureList": [
+        "AI background removal inside the browser",
+        "No image uploads",
+        "Transparent PNG and JPEG export",
+        "Solid colour, gradient and image backgrounds",
+        "Free and open source"
+      ],
+      "author": { "@type": "Person", "name": "Nikhil Kumar", "alternateName": "ItsNobodyX", "url": "https://github.com/ItsNobodyX" },
+      "publisher": { "@id": "https://getclipo.netlify.app/#org" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://getclipo.netlify.app/#org",
+      "name": "CLIPO",
+      "url": "https://getclipo.netlify.app/",
+      "logo": "https://getclipo.netlify.app/assets/logo-mark.png",
+      "email": "connect.kimitech@gmail.com",
+      "founder": { "@type": "Person", "name": "Nikhil Kumar" },
+      "sameAs": [
+        "https://github.com/ItsNobodyX",
+        "https://github.com/ItsNobodyX/Clipo",
+        "https://www.linkedin.com/in/nikhilkumar-sh",
+        "https://www.linkedin.com/company/kimitechnologies/"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Is CLIPO really free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. CLIPO is free to use with no tiers, seats, credits or credit card. The source code is published under the Apache License 2.0, so you can self host it or build on it commercially." } },
+        { "@type": "Question", "name": "Are my images uploaded to a server?", "acceptedAnswer": { "@type": "Answer", "text": "No. Images are read into your browser memory and processed by a model running on your own device. CLIPO has no backend and no database, so there is no server that could receive your file." } },
+        { "@type": "Question", "name": "Which file formats and sizes are supported?", "acceptedAnswer": { "@type": "Answer", "text": "JPEG, PNG and WebP up to 20 MB. Results are exported as a transparent PNG or a JPEG at the full resolution of your original image." } },
+        { "@type": "Question", "name": "Does CLIPO work offline?", "acceptedAnswer": { "@type": "Answer", "text": "After the first run, yes. The first time you remove a background, your browser downloads the BRIA RMBG-1.4 model (about 44 MB) and caches it. After that the tool keeps working with no network connection." } },
+        { "@type": "Question", "name": "Can I use the results commercially?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. CLIPO adds no watermark and claims no rights over your images. The output is yours to use commercially, subject to the rights you hold in the original photograph." } },
+        { "@type": "Question", "name": "Can I self host or rebrand CLIPO?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Apache 2.0 licence allows commercial use, modification and redistribution. Deploy the static files to GitHub Pages, Netlify, Vercel or any web server, with no backend required." } },
+        { "@type": "Question", "name": "Which browsers are supported?", "acceptedAnswer": { "@type": "Answer", "text": "Current versions of Chrome, Edge, Firefox, Safari and Opera on desktop, plus modern mobile browsers. JavaScript and WebAssembly must be enabled." } },
+        { "@type": "Question", "name": "Who builds and maintains CLIPO?", "acceptedAnswer": { "@type": "Answer", "text": "CLIPO is built and maintained by Nikhil Kumar (ItsNobodyX) of Kimi Technologies. The source is on GitHub, and issues, bug reports and pull requests are welcome." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#editor">Skip to the editor</a>
+
+<svg class="vh" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></symbol>
+  <symbol id="i-gmail" viewBox="0 0 24 24"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></symbol>
+  <symbol id="i-producthunt" viewBox="0 0 24 24"><path d="M13.604 8.4h-3.405V12h3.405c.995 0 1.801-.806 1.801-1.8 0-.995-.806-1.8-1.801-1.8zM12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zm1.604 14.4h-3.405V18H7.801V6h5.804c2.319 0 4.2 1.88 4.2 4.2 0 2.319-1.881 4.2-4.2 4.2z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m4 12.5 5 5L20 6.5"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0L7 9m5-5 5 5M4 16v2a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-2"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0 5-5m-5 5-5-5M4 17v1a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-1"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3 5 6v6c0 4.5 3 7.6 7 9 4-1.4 7-4.5 7-9V6l-7-3Z"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m8 8-4 4 4 4m8-8 4 4-4 4M14 5l-4 14"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1m13-11a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Zm5 11v-1a4 4 0 0 0-3-3.87M16.5 4.6a3.5 3.5 0 0 1 0 6.8"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="8.5" cy="9.5" r="1.7" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 17 5-5 4 4 3-3 4 4"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m12 3 9 5-9 5-9-5 9-5Zm9 9-9 5-9-5m18 4-9 5-9-5"/></symbol>
+  <symbol id="i-brush" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 20c2.5 0 4-1 4-4 0-1.5 1-3 3-3 3 0 5-2 5-5 0-1.5 1.5-3 4-3M4 20c0-2 1-4 3-5"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m-9 0 1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h13m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M8 10V7.5a4 4 0 0 1 8 0V10"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 4h2l2.4 11h9.9l2.1-8H6M9 20a1.3 1.3 0 1 0 0-2.6A1.3 1.3 0 0 0 9 20Zm8 0a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6Z"/></symbol>
+  <symbol id="i-issue" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M12 8v5m0 3h.01"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+</svg>
+
+<header class="site-header" id="top">
+  <div class="wrap header-in">
+    <a class="brand" href="#top" aria-label="CLIPO home">
+      <img class="brand-icon" src="assets/logo-mark.webp" width="44" height="44" alt="">
+      <img class="brand-word" src="assets/logo-wordmark.webp" width="112" height="30" alt="CLIPO">
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#editor">Tool</a>
+      <a href="#how">How it works</a>
+      <a href="#why">Why CLIPO</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+
+    <div class="header-cta">
+      <a class="btn btn-primary btn-sm" href="#editor">Open the editor</a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+        <svg class="icon icon-line" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="blob blob-a" aria-hidden="true"></div>
+    <div class="blob blob-b" aria-hidden="true"></div>
+
+    <div class="wrap">
+      <div class="hero-in">
+        <p class="pill"><span class="dot" aria-hidden="true"></span> Free and open source · Apache 2.0 · No sign up</p>
+        <h1>Remove any background.<span class="line2">Right in <em class="mark-hi">your browser</em>.</span></h1>
+        <p class="hero-sub">CLIPO cuts the subject out of your photo with an AI model that runs on your own device. No uploads, no account, no watermark. Just a clean transparent PNG in seconds.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#editor">Remove a background now <svg class="icon icon-line" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="https://github.com/ItsNobodyX/Clipo" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> View the source
+          </a>
+        </div>
+        <ul class="hero-facts">
+          <li><svg class="icon icon-line" aria-hidden="true"><use href="#i-shield"/></svg> Nothing leaves your device</li>
+          <li><svg class="icon icon-line" aria-hidden="true"><use href="#i-bolt"/></svg> Works offline after first load</li>
+          <li><svg class="icon icon-line" aria-hidden="true"><use href="#i-image"/></svg> Full resolution PNG or JPEG</li>
+        </ul>
+      </div>
+
+      <figure class="showcase reveal">
+        <div class="showcase-card">
+          <div class="pipeline">
+            <div class="panel">
+              <img src="assets/panel-original.webp" width="353" height="285" alt="A portrait on a pink to violet gradient background">
+            </div>
+            <div class="arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M4 12h15m-6-6 6 6-6 6"/></svg>
+            </div>
+            <div class="panel">
+              <img src="assets/panel-cutout.webp" width="342" height="285" alt="The same portrait cut out with a transparent checkerboard background">
+            </div>
+            <div class="arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M4 12h15m-6-6 6 6-6 6"/></svg>
+            </div>
+            <div class="panel">
+              <img src="assets/panel-restyled.webp" width="346" height="285" alt="The cut out portrait placed on a yellow background">
+            </div>
+          </div>
+
+          <div class="steps-row" aria-hidden="true">
+            <div class="step-cap"><span class="n">1</span><div><b>Add your image</b><span>Drop, paste or browse a JPEG, PNG or WebP</span></div></div>
+            <div></div>
+            <div class="step-cap"><span class="n">2</span><div><b>AI cuts the subject</b><span>Segmentation runs locally on WebAssembly</span></div></div>
+            <div></div>
+            <div class="step-cap"><span class="n">3</span><div><b>Restyle and export</b><span>Pick a colour, gradient or your own backdrop</span></div></div>
+          </div>
+        </div>
+        <figcaption class="vh">Original photo, the same photo with the background removed, and the cutout placed on a new yellow background.</figcaption>
+      </figure>
+    </div>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>No uploads</span><span>No account</span><span>No watermark</span><span>Runs on WebAssembly</span><span>Transparent PNG</span><span>Apache 2.0</span><span>Works offline</span>
+        <span>No uploads</span><span>No account</span><span>No watermark</span><span>Runs on WebAssembly</span><span>Transparent PNG</span><span>Apache 2.0</span><span>Works offline</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDITOR -->
+  <section class="section" id="editor">
+    <div class="wrap">
+      <header class="head reveal">
+        <p class="kicker">The tool</p>
+        <h2>Remove a background in three clicks</h2>
+        <p>Drop an image, press <em class="serif">Remove background</em>, choose a new backdrop and download. Everything happens on your machine, so large files are fine and nothing waits in a server queue.</p>
+      </header>
+
+      <div class="editor reveal" id="app">
+        <div class="editor-main">
+          <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Add an image: click to browse, or drop a file here">
+            <span class="drop-icon"><svg class="icon icon-line" aria-hidden="true"><use href="#i-upload"/></svg></span>
+            <h3>Drop an image, paste it, or browse</h3>
+            <p>JPEG, PNG or WebP · up to 20 MB · read locally, never uploaded</p>
+            <span class="btn btn-dark btn-sm" aria-hidden="true">Choose a file</span>
+            <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" class="vh">
+          </div>
+
+          <div class="workspace" id="workspace" hidden>
+            <div class="previews">
+              <figure class="preview">
+                <figcaption>Original</figcaption>
+                <div class="stage"><img id="imgOriginal" alt="Your original image"></div>
+              </figure>
+              <figure class="preview">
+                <figcaption>Cutout</figcaption>
+                <div class="stage checker">
+                  <img id="imgCutout" alt="The subject with its background removed" hidden>
+                  <p class="stage-empty" id="cutoutEmpty">Run the model to see the cutout</p>
+                </div>
+              </figure>
+              <figure class="preview">
+                <figcaption>Result</figcaption>
+                <div class="stage checker">
+                  <canvas id="previewCanvas" aria-label="Preview of the final composition"></canvas>
+                  <p class="stage-empty" id="resultEmpty">Your composition appears here</p>
+                </div>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <aside class="controls" aria-label="Editor controls">
+          <div class="cgroup">
+            <h3 class="ctitle">1 · Cut out the subject</h3>
+            <button class="btn btn-primary btn-block" id="btnRemove" disabled>
+              <svg class="icon icon-line" aria-hidden="true"><use href="#i-bolt"/></svg> Remove background
+            </button>
+            <label class="field field-quality">
+              <span>Model quality</span>
+              <select id="quality" aria-label="Model quality">
+                <option value="standard" selected>Standard, 44 MB</option>
+                <option value="maximum">Maximum, 176 MB</option>
+              </select>
+            </label>
+            <p class="cnote" id="engineNote">The BRIA RMBG-1.4 model downloads once, then stays cached in your browser.</p>
+            <div class="status" id="status" role="status" aria-live="polite" hidden>
+              <div class="status-text" id="statusText">Preparing</div>
+              <div class="bar"><div class="bar-fill" id="progressBar"></div></div>
+            </div>
+            <p class="alert" id="errorBox" role="alert" hidden></p>
+          </div>
+
+          <div class="cgroup">
+            <h3 class="ctitle">2 · Choose a background</h3>
+            <div class="swatches" role="radiogroup" aria-label="Background colour">
+              <button class="sw sw-none is-active" data-bg="transparent" role="radio" aria-checked="true" title="Transparent"><span>None</span></button>
+              <button class="sw" data-bg="#FFFFFF" role="radio" aria-checked="false" title="White" style="--sw:#FFFFFF"></button>
+              <button class="sw" data-bg="#0C0C0D" role="radio" aria-checked="false" title="Black" style="--sw:#0C0C0D"></button>
+              <button class="sw" data-bg="#FFD400" role="radio" aria-checked="false" title="CLIPO yellow" style="--sw:#FFD400"></button>
+            </div>
+
+            <div class="grads" role="radiogroup" aria-label="Gradient presets">
+              <button class="grad" data-grad="sunrise" role="radio" aria-checked="false" title="Sunrise gradient" style="--g:linear-gradient(135deg,#FFE24A,#FF8A00)"></button>
+              <button class="grad" data-grad="ink" role="radio" aria-checked="false" title="Ink gradient" style="--g:linear-gradient(135deg,#3B3B45,#0C0C0D)"></button>
+              <button class="grad" data-grad="candy" role="radio" aria-checked="false" title="Candy gradient" style="--g:linear-gradient(135deg,#FF8A3D,#E2547A,#5B4BE0)"></button>
+              <button class="grad" data-grad="mint" role="radio" aria-checked="false" title="Mint gradient" style="--g:linear-gradient(135deg,#6EE7B7,#3B82F6)"></button>
+            </div>
+
+            <div class="fields">
+              <label class="field">
+                <span>Custom colour</span>
+                <input type="color" id="colorPicker" value="#ffd400">
+              </label>
+              <label class="field">
+                <span>Your own backdrop</span>
+                <input type="file" id="bgFile" accept="image/jpeg,image/png,image/webp" class="vh">
+                <span class="btn btn-ghost btn-sm" id="bgFileLabel">Upload image</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="cgroup">
+            <h3 class="ctitle">3 · Export</h3>
+            <div class="export-row">
+              <button class="btn btn-primary btn-block" id="btnPng" disabled><svg class="icon icon-line" aria-hidden="true"><use href="#i-download"/></svg> PNG</button>
+              <button class="btn btn-ghost btn-block" id="btnJpeg" disabled><svg class="icon icon-line" aria-hidden="true"><use href="#i-download"/></svg> JPEG</button>
+            </div>
+            <button class="btn btn-ghost btn-block" id="btnReset" disabled><svg class="icon icon-line" aria-hidden="true"><use href="#i-trash"/></svg> Start over</button>
+            <p class="cnote"><svg class="icon icon-line" aria-hidden="true"><use href="#i-lock"/></svg> Exports are written straight to your downloads folder. Nothing is sent to us.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section section-paper" id="how">
+    <div class="wrap">
+      <header class="head reveal">
+        <p class="kicker">How it works</p>
+        <h2>An AI model running on <em class="serif">your own hardware</em></h2>
+        <p>CLIPO runs BRIA RMBG-1.4, a professional segmentation model, through Transformers.js and ONNX Runtime Web. There is no API call, because there is no server to call.</p>
+      </header>
+
+      <div class="cards">
+        <article class="card reveal">
+          <span class="num">Step 01</span>
+          <span class="ico"><svg class="icon icon-line" aria-hidden="true"><use href="#i-upload"/></svg></span>
+          <h3>Add your image</h3>
+          <p>Drop a file, paste from the clipboard or browse. The bytes go into browser memory, and no request carries them anywhere.</p>
+        </article>
+        <article class="card reveal" style="--d:90ms">
+          <span class="num">Step 02</span>
+          <span class="ico"><svg class="icon icon-line" aria-hidden="true"><use href="#i-bolt"/></svg></span>
+          <h3>The model segments it</h3>
+          <p>A 44 MB segmentation network labels every pixel as subject or background and returns a soft alpha matte.</p>
+        </article>
+        <article class="card reveal" style="--d:180ms">
+          <span class="num">Step 03</span>
+          <span class="ico"><svg class="icon icon-line" aria-hidden="true"><use href="#i-layers"/></svg></span>
+          <h3>Compose and export</h3>
+          <p>Keep it transparent, or set a solid colour, a gradient preset or a backdrop image. Export at the original resolution.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="section" id="why">
+    <div class="wrap">
+      <header class="head reveal">
+        <p class="kicker">Why CLIPO</p>
+        <h2>Built for the photos you cannot upload</h2>
+        <p>Cloud background removers are convenient until the file is a passport, a patient record, an unreleased product or a client's face. CLIPO removes that decision entirely.</p>
+      </header>
+
+      <div class="compare-wrap reveal">
+        <table class="compare">
+          <caption class="vh">CLIPO compared with a typical cloud background remover</caption>
+          <thead>
+            <tr><th scope="col">What matters</th><th scope="col" class="us">CLIPO</th><th scope="col">Typical cloud remover</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Where the image is processed</th><td class="us"><span class="yes">Your device</span></td><td>Their servers</td></tr>
+            <tr><th scope="row">Account or email required</th><td class="us"><span class="yes">No</span></td><td>Usually</td></tr>
+            <tr><th scope="row">Watermark on free output</th><td class="us"><span class="yes">Never</span></td><td>Common</td></tr>
+            <tr><th scope="row">Per image limits or credits</th><td class="us"><span class="yes">None</span></td><td>Often</td></tr>
+            <tr><th scope="row">Works without an internet connection</th><td class="us"><span class="yes">After first load</span></td><td>No</td></tr>
+            <tr><th scope="row">Source code you can audit or self host</th><td class="us"><span class="yes">Apache 2.0</span></td><td>Closed</td></tr>
+            <tr><th scope="row">Cost</th><td class="us"><span class="yes">Free</span></td><td>Subscription or credits</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="audience">
+        <article class="aud reveal">
+          <span class="ico"><svg class="icon icon-line" aria-hidden="true"><use href="#i-code"/></svg></span>
+          <h3>Developers</h3>
+          <p>Fork the repo, host it on your own domain, or call the same model from your own build. No API keys and no quota.</p>
+        </article>
+        <article class="aud reveal" style="--d:80ms">
+          <span class="ico"><svg class="icon icon-line" aria-hidden="true"><use href="#i-brush"/></svg></span>
+          <h3>Designers and creators</h3>
+          <p>Cut subjects for thumbnails, carousels and mockups, then drop them onto a brand colour or gradient.</p>
+        </article>
+        <article class="aud reveal" style="--d:160ms">
+          <span class="ico"><svg class="icon icon-line" aria-hidden="true"><use href="#i-cart"/></svg></span>
+          <h3>Sellers and marketers</h3>
+          <p>Clean product shots on a consistent backdrop for catalogues and marketplaces, with no per image fee.</p>
+        </article>
+        <article class="aud reveal" style="--d:240ms">
+          <span class="ico"><svg class="icon icon-line" aria-hidden="true"><use href="#i-shield"/></svg></span>
+          <h3>Privacy sensitive teams</h3>
+          <p>HR, legal, healthcare and education work on images that cannot leave the building. Nothing is uploaded or logged.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section section-paper" id="pricing">
+    <div class="wrap pricing">
+      <div class="reveal">
+        <p class="kicker">Pricing</p>
+        <h2 style="font-size: clamp(1.95rem, 3.6vw, 2.85rem)">Free. No tiers, no credits, no card.</h2>
+        <p style="margin-top:18px; color:var(--body)">CLIPO is free to use and free to take apart. There is no paid plan, no seat count and no usage meter. The whole tool is a static site you can host yourself.</p>
+        <ul class="checks">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Unlimited images and exports</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> No account, no email, no tracking pixels</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Commercial use of the output permitted</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Apache License 2.0: modify, rebrand, self host</li>
+        </ul>
+      </div>
+
+      <div class="price-card reveal">
+        <div class="price-top">
+          <img src="assets/logo-mark.webp" width="46" height="46" alt="">
+          <img class="word" src="assets/logo-wordmark.webp" width="116" height="31" alt="CLIPO">
+        </div>
+        <p class="price"><span class="amount">Free</span> <span class="unit">forever, no card</span></p>
+        <p class="price-sub">Open source under Apache 2.0. No subscription will ever be added to this tool.</p>
+        <a class="btn btn-primary btn-block" href="#editor">Start removing backgrounds</a>
+        <a class="btn btn-ghost btn-block" href="https://github.com/ItsNobodyX/Clipo" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> Read the code
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="wrap faq">
+      <header class="reveal">
+        <p class="kicker">Questions</p>
+        <h2 style="font-size: clamp(1.95rem, 3.6vw, 2.85rem)">Frequently asked</h2>
+        <p style="margin-top:16px; color:var(--body)">Still stuck? Write to <a href="mailto:connect.kimitech@gmail.com" style="font-weight:700; box-shadow: inset 0 -2px 0 var(--yellow)">connect.kimitech@gmail.com</a> or open an issue on GitHub.</p>
+      </header>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Is CLIPO really free?<svg class="icon icon-line chev" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>Yes. CLIPO is free to use with no tiers, seats, credits or credit card. The source code is published under the Apache License 2.0, so you can self host it or build on it commercially.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Are my images uploaded to a server?<svg class="icon icon-line chev" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>No. Images are read into your browser memory and processed by a model running on your own device. CLIPO has no backend and no database, so there is no server that could receive your file.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Which formats and file sizes work?<svg class="icon icon-line chev" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>JPEG, PNG and WebP up to 20 MB. Exports are written at the full resolution of your original image, as a transparent PNG or a JPEG with the chosen background baked in.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does it work offline?<svg class="icon icon-line chev" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>After the first run, yes. The first time you remove a background, your browser downloads the BRIA RMBG-1.4 model (about 44 MB) and caches it. After that the tool keeps working with no network connection.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I use the results commercially?<svg class="icon icon-line chev" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>Yes. CLIPO adds no watermark and claims no rights over your images. The output is yours to use commercially, subject to the rights you hold in the original photograph.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I self host or rebrand it?<svg class="icon icon-line chev" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>Yes. Apache 2.0 allows commercial use, modification and redistribution. Deploy the static files to GitHub Pages, Netlify, Vercel or any web server, with no backend required.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Which browsers are supported?<svg class="icon icon-line chev" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>Current versions of Chrome, Edge, Firefox, Safari and Opera on desktop, plus modern mobile browsers. JavaScript and WebAssembly must be enabled.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Who builds and maintains CLIPO?<svg class="icon icon-line chev" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>CLIPO is built and maintained by Nikhil Kumar (ItsNobodyX) of Kimi Technologies. The source is on GitHub, and issues, bug reports and pull requests are welcome.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTHOR -->
+  <section class="section section-paper" id="author">
+    <div class="wrap">
+      <div class="author-card reveal">
+        <img src="assets/logo-lockup.webp" width="84" height="69" alt="CLIPO logo">
+        <div>
+          <p class="kicker">Built by</p>
+          <h2>Nikhil Kumar <span style="color:var(--muted); font-weight:400">· ItsNobodyX</span></h2>
+          <p>I build small, private tools that do one job well. CLIPO exists because removing a background should not require handing a stranger your photograph. The source, issues and pull requests live on GitHub. Say hello any time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-top">
+    <div class="footer-brand">
+      <a class="brand" href="#top" aria-label="CLIPO home">
+        <img class="brand-icon" src="assets/logo-mark.webp" width="40" height="40" alt="">
+        <img class="brand-word" src="assets/logo-wordmark.webp" width="100" height="27" alt="CLIPO">
+      </a>
+      <p>Privacy first background removal that runs entirely in your browser. Free, open source and built by an independent developer.</p>
+    </div>
+
+    <nav class="fcol" aria-label="Product">
+      <h3>Product</h3>
+      <a href="#editor">Background remover</a>
+      <a href="#how">How it works</a>
+      <a href="#why">Why CLIPO</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <nav class="fcol" aria-label="Resources">
+      <h3>Resources</h3>
+      <a href="about.html">About CLIPO</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="terms.html">Terms of use</a>
+      <a class="flink" href="https://github.com/ItsNobodyX/Clipo/issues" target="_blank" rel="noopener noreferrer"><svg class="icon icon-line" aria-hidden="true"><use href="#i-issue"/></svg> Report an issue</a>
+      <a class="flink" href="https://www.producthunt.com/@itsnobodyx" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-producthunt"/></svg> Product Hunt</a>
+    </nav>
+
+    <div class="fcol">
+      <h3>Connect</h3>
+      <a class="flink" href="https://github.com/ItsNobodyX" target="_blank" rel="noopener noreferrer" aria-label="Nikhil Kumar on GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub</a>
+      <a class="flink" href="https://github.com/ItsNobodyX/Clipo" target="_blank" rel="noopener noreferrer" aria-label="CLIPO repository on GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub Repo</a>
+      <a class="flink" href="https://www.linkedin.com/in/nikhilkumar-sh" target="_blank" rel="noopener noreferrer" aria-label="Nikhil Kumar on LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn</a>
+      <a class="flink" href="https://www.linkedin.com/company/kimitechnologies/" target="_blank" rel="noopener noreferrer" aria-label="Kimi Technologies on LinkedIn"><img class="flogo" src="assets/kimi-mark.webp" width="18" height="18" alt=""> Kimi Technologies</a>
+      <a class="flink" href="mailto:connect.kimitech@gmail.com" aria-label="Email CLIPO"><svg class="icon" aria-hidden="true"><use href="#i-gmail"/></svg> Email</a>
+      <p class="fnote">Open source under the Apache License 2.0.<br>No accounts, no uploads, no tracking.</p>
+    </div>
+  </div>
+
+  <div class="wrap footer-bottom">
+    <p>© 2026 CLIPO · Built by Nikhil Kumar · <span class="nowrap">Apache License 2.0</span></p>
+    <div class="fb-right">
+      <a class="ph-badge" href="https://www.producthunt.com/products/clipo-3" target="_blank" rel="noopener noreferrer">
+        <img alt="CLIPO on Product Hunt" width="250" height="54" loading="lazy" onerror="this.closest('.ph-badge').style.display='none'" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1171516&amp;theme=light&amp;t=1781442219443">
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/site.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>
