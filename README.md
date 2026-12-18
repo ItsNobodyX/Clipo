@@ -181,7 +181,7 @@ The site is a folder of static files, so anything that serves files will host it
 
 **Vercel** (current host)
 
-1. Connect the repository at [https://app.vercel.com].
+1. Connect the repository at [https://vercel.com/dashboard].
 2. Build command: none. Publish directory: repository root.
 3. Add the custom domain, then update the canonical, Open Graph and sitemap URLs.
 
