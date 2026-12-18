@@ -612,4 +612,36 @@
     });
   });
 
-  dom.d
+  dom.dropzone.addEventListener("drop", function (event) {
+    event.preventDefault();
+    dom.dropzone.classList.remove("is-dragover");
+    var file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
+    if (file) acceptFile(file);
+  });
+
+  document.addEventListener("paste", function (event) {
+    var items = (event.clipboardData && event.clipboardData.items) || [];
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].kind === "file" && ACCEPTED.indexOf(items[i].type) !== -1) {
+        var file = items[i].getAsFile();
+        if (file) {
+          acceptFile(file);
+          event.preventDefault();
+        }
+        return;
+      }
+    }
+  });
+
+  if (dom.quality) {
+    dom.quality.addEventListener("change", function () {
+      var quality = currentQuality();
+      dom.engineNote.textContent =
+        "The BRIA RMBG-1.4 model (" + quality.size + ") downloads once, then stays cached in your browser.";
+    });
+  }
+
+  dom.btnRemove.addEventListener("click", removeBackground);
+
+  dom.previewCanvas.hidden = true;
+})();

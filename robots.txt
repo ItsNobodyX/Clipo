@@ -1,0 +1,5 @@
+# CLIPO — https://getclipo.vercel.app
+User-agent: *
+Allow: /
+
+Sitemap: https://getclipo.vercel.app/sitemap.xml

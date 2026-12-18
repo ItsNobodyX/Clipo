@@ -7,7 +7,7 @@ entirely on your device through WebAssembly: no uploads, no accounts, no waterma
 fees. Add an image, cut out the subject, place it on a transparent, solid, gradient or custom
 background, and export a full resolution PNG or JPEG.
 
-[**Live demo**](https://getclipo.netlify.app) · [Report a bug](https://github.com/ItsNobodyX/Clipo/issues) · [About the author](https://github.com/ItsNobodyX)
+[**Live demo**](https://getclipo.vercel.app) · [Report a bug](https://github.com/ItsNobodyX/Clipo/issues) · [About the author](https://github.com/ItsNobodyX)
 
 ![CLIPO pipeline: original photo, cutout on transparency, and a restyled background](assets/pipeline-strip.webp)
 
@@ -185,7 +185,7 @@ Settings, Pages, Source: *Deploy from a branch*, branch `main`, folder `/ (root)
 
 Copy the folder into your document root. No PHP, Node or database is required.
 
-> Deploying to a different domain? Update `https://getclipo.netlify.app/` in `index.html`,
+> Deploying to a different domain? Update `https://getclipo.vercel.app/` in `index.html`,
 > `about.html`, `privacy.html`, `terms.html`, `robots.txt` and `sitemap.xml`.
 
 ## Customising the brand
