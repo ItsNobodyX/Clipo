@@ -17,20 +17,22 @@
 <meta property="og:url" content="https://getclipo.vercel.app/">
 <meta property="og:title" content="CLIPO | Remove any background, right in your browser">
 <meta property="og:description" content="Free, open source AI background remover. Your image is processed on your own device, never uploaded. Export a transparent PNG or JPEG in seconds.">
-<meta property="og:image" content="https://getclipo.vercel.app/assets/og-image.png">
+<meta property="og:image" content="https://getclipo.vercel.app/assets/og-image-social.png">
+<meta property="og:image:secure_url" content="https://getclipo.vercel.app/assets/og-image-social.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="CLIPO browser background remover showing a portrait cut out onto a transparent checkerboard">
+<meta property="og:image:alt" content="CLIPO logo and a preview of its privacy-first browser background remover">
 <meta property="og:locale" content="en_IN">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="CLIPO | Remove any background, right in your browser">
 <meta name="twitter:description" content="Free, open source AI background remover that runs 100% on your device. No uploads, no sign up, no watermark.">
-<meta name="twitter:image" content="https://getclipo.vercel.app/assets/og-image.png">
+<meta name="twitter:image" content="https://getclipo.vercel.app/assets/og-image-social.png">
+<meta name="twitter:image:alt" content="CLIPO logo and a preview of its privacy-first browser background remover">
 
-<link rel="icon" href="assets/favicon.ico" sizes="any">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" href="/assets/logo-mark.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="/assets/logo-mark.png">
 <link rel="manifest" href="site.webmanifest">
 
 <link rel="preload" href="assets/fonts/sora-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -44,6 +46,14 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebSite",
+      "@id": "https://getclipo.vercel.app/#website",
+      "url": "https://getclipo.vercel.app/",
+      "name": "CLIPO",
+      "alternateName": "CLIPO Background Remover",
+      "publisher": { "@id": "https://getclipo.vercel.app/#org" }
+    },
+    {
       "@type": "WebApplication",
       "@id": "https://getclipo.vercel.app/#app",
       "name": "CLIPO",
@@ -52,7 +62,7 @@
       "operatingSystem": "Any modern web browser",
       "browserRequirements": "Requires JavaScript and WebAssembly",
       "description": "Free, open source AI background remover that runs entirely in the browser. Cut out a subject and export a transparent PNG or JPEG without uploading the image.",
-      "screenshot": "https://getclipo.vercel.app/assets/og-image.png",
+      "screenshot": "https://getclipo.vercel.app/assets/og-image-social.png",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
       "isAccessibleForFree": true,
@@ -139,7 +149,7 @@
       <a href="#why">Why CLIPO</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
-      <a href="about.html">About</a>
+      <a href="/about">About</a>
     </nav>
 
     <div class="header-cta">
@@ -519,9 +529,9 @@
 
     <nav class="fcol" aria-label="Resources">
       <h3>Resources</h3>
-      <a href="about.html">About CLIPO</a>
-      <a href="privacy.html">Privacy policy</a>
-      <a href="terms.html">Terms of use</a>
+      <a href="/about">About CLIPO</a>
+      <a href="/privacy">Privacy policy</a>
+      <a href="/terms">Terms of use</a>
       <a class="flink" href="https://github.com/ItsNobodyX/Clipo/issues" target="_blank" rel="noopener noreferrer"><svg class="icon icon-line" aria-hidden="true"><use href="#i-issue"/></svg> Report an issue</a>
       <a class="flink" href="https://www.producthunt.com/@itsnobodyx" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-producthunt"/></svg> Product Hunt</a>
     </nav>

@@ -60,13 +60,11 @@ html = html.replace('<link rel="manifest" href="site.webmanifest">', "")
 html = html.replace('<link rel="stylesheet" href="css/styles.css">', "<style>\n" + css + "\n</style>")
 
 # ---------- icons ----------
-favicon = (ROOT / "assets" / "favicon.svg").read_text(encoding="utf-8")
-favicon_uri = "data:image/svg+xml;base64," + base64.b64encode(favicon.encode()).decode()
+favicon_uri = b64(ROOT / "assets" / "logo-mark.png", "image/png")
 html = html.replace(
-    '<link rel="icon" href="assets/favicon.ico" sizes="any">\n'
-    '<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">\n'
-    '<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">',
-    '<link rel="icon" href="%s" type="image/svg+xml">' % favicon_uri,
+    '<link rel="icon" href="/assets/logo-mark.png" type="image/png" sizes="512x512">\n'
+    '<link rel="apple-touch-icon" href="/assets/logo-mark.png">',
+    '<link rel="icon" href="%s" type="image/png" sizes="512x512">' % favicon_uri,
 )
 
 # ---------- images ----------
@@ -123,7 +121,7 @@ for slug, title in [("about", "About CLIPO"), ("privacy", "Privacy policy"), ("t
 view_js = """
 /* Single file build: About, Privacy and Terms open as full screen views. */
 (function () {
-  var map = { "about.html": "about", "privacy.html": "privacy", "terms.html": "terms" };
+  var map = { "/about": "about", "/privacy": "privacy", "/terms": "terms", "about.html": "about", "privacy.html": "privacy", "terms.html": "terms" };
   var current = null;
 
   function openView(slug) {

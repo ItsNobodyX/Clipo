@@ -158,10 +158,10 @@ Clipo/
 │   ├── panel-cutout.webp      Demo panel 2
 │   ├── panel-restyled.webp    Demo panel 3
 │   ├── pipeline-strip.webp    All three panels in one image (README)
-│   ├── og-image.png      1200x630 social card
-│   ├── favicon.ico       Multi size icon
-│   ├── favicon.svg       Vector icon
+│   ├── og-image-social.png  1200x630 social preview image with CLIPO branding
+│   ├── og-image.png      Original social artwork
 │   ├── favicon-192.png, favicon-512.png, apple-touch-icon.png
+│   ├── logo-mark.png     Square CLIPO mark used for the browser favicon
 │   └── fonts/            Sora, DM Sans, Poppins, Instrument Serif
 ├── robots.txt
 ├── sitemap.xml
@@ -179,27 +179,17 @@ shared shell once updates all three. Run `python3 build_pages.py` after changing
 
 The site is a folder of static files, so anything that serves files will host it.
 
-**Netlify** (current host)
+**Vercel** (current host)
 
-1. Connect the repository at [app.netlify.com](https://app.netlify.com).
-2. Build command: none. Publish directory: repository root.
-3. Add the custom domain, then update the canonical, Open Graph and sitemap URLs.
+1. Import the repository from the [Vercel dashboard](https://vercel.com/dashboard).
+2. Choose the *Other* framework preset, leave the build command empty, and set the output directory to `.`.
+3. Add the custom domain in project settings. If the domain changes, update the canonical, Open Graph, robots, and sitemap URLs.
 
-**Vercel**
+The repository includes a `vercel.json` configuration for clean URLs, so the About, Privacy, and Terms pages are available at `/about`, `/privacy`, and `/terms`.
 
-```bash
-vercel --prod
-```
+**Other static hosts**
 
-Framework preset: *Other*. Output directory: `.` and no build step.
-
-**GitHub Pages**
-
-Settings, Pages, Source: *Deploy from a branch*, branch `main`, folder `/ (root)`.
-
-**Any web server**
-
-Copy the folder into your document root. No PHP, Node or database is required.
+GitHub Pages, Netlify, or any web server can serve the repository root. No PHP, Node runtime, or database is required.
 
 > Deploying to a different domain? Update `https://getclipo.vercel.app/` in `index.html`,
 > `about.html`, `privacy.html`, `terms.html`, `robots.txt` and `sitemap.xml`.
@@ -216,16 +206,15 @@ The palette and type live in one place: the `:root` block at the top of `css/sty
 ```
 
 To rebrand: replace `assets/logo-mark.png`, `assets/logo-wordmark.png` and the favicon set, then
-change `--yellow`. The viewfinder motif in `assets/favicon.svg` is plain SVG, so it is easy to redraw.
+change `--yellow`. The browser favicon, app icons and social preview all use CLIPO's branded artwork.
 
 ## SEO and metadata
 
 Each page ships with:
 
 - a unique `<title>`, meta description, canonical URL and `robots` directive
-- Open Graph and Twitter card tags pointing at `assets/og-image.png` (1200x630)
-- JSON-LD structured data: `WebApplication`, `Organization` and `FAQPage` on the home page,
-  `AboutPage` on the About page
+- Open Graph and Twitter cards pointing at `assets/og-image-social.png` (1200x630), with page-specific titles, descriptions, and image alt text
+- JSON-LD structured data: `WebSite`, `WebApplication`, `Organization` and `FAQPage` on the home page
 - `sitemap.xml`, `robots.txt` and `site.webmanifest`
 - descriptive `alt` text on every demo panel and on the social card
 

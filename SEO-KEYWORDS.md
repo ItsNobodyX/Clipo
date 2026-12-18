@@ -76,9 +76,9 @@ what their own pricing and privacy pages state, and date the page.
 | Page | Title | Meta description focus |
 |---|---|---|
 | `/` | CLIPO · Free AI Background Remover That Runs in Your Browser | free, no upload, no sign-up, transparent PNG |
-| `/about.html` | About CLIPO · an open-source background remover built for privacy | open source, author, stack, licence |
-| `/privacy.html` | Privacy Policy · CLIPO never uploads your images | DPDP, GDPR, on-device processing |
-| `/terms.html` | Terms of Use · CLIPO, free and open source under Apache 2.0 | licence, no warranty, cost |
+| `/about` | About CLIPO · an open-source background remover built for privacy | open source, author, stack, licence |
+| `/privacy` | Privacy Policy · CLIPO never uploads your images | DPDP, GDPR, on-device processing |
+| `/terms` | Terms of Use · CLIPO, free and open source under Apache 2.0 | licence, no warranty, cost |
 
 ## Technical checklist (done)
 

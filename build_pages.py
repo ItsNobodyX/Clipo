@@ -19,13 +19,20 @@ HEAD = """<!DOCTYPE html>
 <meta property="og:url" content="https://getclipo.vercel.app/{slug}">
 <meta property="og:title" content="{ogtitle}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="https://getclipo.vercel.app/assets/og-image.png">
+<meta property="og:image" content="https://getclipo.vercel.app/assets/og-image-social.png">
+<meta property="og:image:secure_url" content="https://getclipo.vercel.app/assets/og-image-social.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CLIPO logo and a preview of its privacy-first browser background remover">
+<meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/favicon.ico" sizes="any">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="twitter:title" content="{ogtitle}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="https://getclipo.vercel.app/assets/og-image-social.png">
+<meta name="twitter:image:alt" content="CLIPO logo and a preview of its privacy-first browser background remover">
+<link rel="icon" href="/assets/logo-mark.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="/assets/logo-mark.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/sora-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/dmsans-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -46,7 +53,7 @@ HEAD = """<!DOCTYPE html>
       <a href="index.html#why">Why CLIPO</a>
       <a href="index.html#pricing">Pricing</a>
       <a href="index.html#faq">FAQ</a>
-      <a href="about.html"{about_current}>About</a>
+      <a href="/about"{about_current}>About</a>
     </nav>
     <div class="header-cta">
       <a class="btn btn-primary btn-sm" href="index.html#editor">Open the editor</a>
@@ -78,9 +85,9 @@ FOOTER = """
     </nav>
     <nav class="fcol" aria-label="Resources">
       <h3>Resources</h3>
-      <a href="about.html">About CLIPO</a>
-      <a href="privacy.html">Privacy policy</a>
-      <a href="terms.html">Terms of use</a>
+      <a href="/about">About CLIPO</a>
+      <a href="/privacy">Privacy policy</a>
+      <a href="/terms">Terms of use</a>
       <a class="flink" href="https://www.producthunt.com/@itsnobodyx" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.604 8.4h-3.405V12h3.405c.995 0 1.801-.806 1.801-1.8 0-.995-.806-1.8-1.801-1.8zM12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zm1.604 14.4h-3.405V18H7.801V6h5.804c2.319 0 4.2 1.88 4.2 4.2 0 2.319-1.881 4.2-4.2 4.2z"/></svg> Product Hunt</a>
       <a class="flink" href="https://github.com/ItsNobodyX/Clipo/issues" target="_blank" rel="noopener noreferrer"><svg class="icon icon-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"/><path d="M12 8v5m0 3h.01"/></svg> Report an issue</a>
     </nav>
@@ -191,7 +198,7 @@ PRIVACY_BODY = """
       <p>CLIPO is a static site, but three kinds of request can leave your browser:</p>
       <ul>
         <li><strong>The AI model.</strong> On the first background removal the page downloads the BRIA RMBG-1.4 model (about 44 MB) from Hugging Face, a public model host. Like any web request this exposes your IP address to that CDN, but it carries no image data. The file is then cached by your browser, so later runs need no network at all.</li>
-        <li><strong>The hosting provider.</strong> The site is served by Netlify, which keeps standard access logs (IP address, user agent, requested URL, timestamp) for security and abuse prevention. We do not run analytics tooling against those logs.</li>
+        <li><strong>The hosting provider.</strong> The site is served by Vercel, which keeps standard access logs (IP address, user agent, requested URL, timestamp) for security and abuse prevention. We do not run analytics tooling against those logs.</li>
         <li><strong>The Product Hunt badge.</strong> The footer embeds a badge image from api.producthunt.com. It loads a static SVG and we receive no data from it.</li>
       </ul>
 
@@ -274,7 +281,7 @@ TERMS_BODY = """
 PAGES = [
     dict(
         file="about.html",
-        slug="about.html",
+        slug="about",
         title="About CLIPO | an open source background remover built for privacy",
         ogtitle="About CLIPO, privacy first background removal",
         desc="CLIPO is an open source, browser based AI background remover built by Nikhil Kumar (ItsNobodyX) of Kimi Technologies. Learn how it works, why it exists and what it is built with.",
@@ -283,7 +290,7 @@ PAGES = [
     ),
     dict(
         file="privacy.html",
-        slug="privacy.html",
+        slug="privacy",
         title="Privacy Policy | CLIPO never uploads your images",
         ogtitle="CLIPO privacy policy",
         desc="CLIPO processes every image on your device. No uploads, no accounts, no analytics, no tracking cookies. Read exactly what leaves your browser and what does not.",
@@ -292,7 +299,7 @@ PAGES = [
     ),
     dict(
         file="terms.html",
-        slug="terms.html",
+        slug="terms",
         title="Terms of Use | CLIPO, free and open source under Apache 2.0",
         ogtitle="CLIPO terms of use",
         desc="Terms of use for CLIPO: free of charge, Apache 2.0 licensed, your images stay yours, and the software is provided without warranty.",
