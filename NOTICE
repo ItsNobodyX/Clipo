@@ -1,0 +1,29 @@
+CLIPO
+Copyright 2026 Nikhil Kumar (ItsNobodyX), Kimi Technologies
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+CLIPO uses the following third-party components:
+
+  * BRIA RMBG-1.4, the segmentation model
+    https://huggingface.co/briaai/RMBG-1.4
+    Released by BRIA AI under the Creative Commons BY-NC 4.0 licence, which
+    permits non-commercial use. The browser downloads the model at run time
+    from Hugging Face; it is not redistributed in this repository. Commercial
+    use of the model needs a licence from BRIA AI. The images you export are
+    yours, and CLIPO claims no rights over them.
+
+  * Transformers.js (@huggingface/transformers)
+    https://github.com/huggingface/transformers.js
+    Apache License 2.0.
+
+  * ONNX Runtime Web
+    https://github.com/microsoft/onnxruntime
+    MIT License.
+
+  * Sora, DM Sans, Poppins and Instrument Serif typefaces
+    https://fonts.google.com
+    SIL Open Font License 1.1.
+
+  * Product Hunt badge artwork is served by Product Hunt and remains their
+    property. The Kimi Technologies mark belongs to Kimi Technologies.
