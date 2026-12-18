@@ -181,7 +181,7 @@ The site is a folder of static files, so anything that serves files will host it
 
 **Netlify** (current host)
 
-1. Connect the repository at [app.netlify.com](https://app.netlify.com).
+1. Connect the repository at [app.netlify.com](https://app.vercel.com).
 2. Build command: none. Publish directory: repository root.
 3. Add the custom domain, then update the canonical, Open Graph and sitemap URLs.
 
