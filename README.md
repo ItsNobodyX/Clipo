@@ -1,15 +1,30 @@
-# CLIPO
+<div align="center">
+  <img src="assets/logo-wordmark.webp" alt="CLIPO" width="220">
+  <h1>CLIPO</h1>
+  <p><strong>Remove any background. Right in your browser.</strong></p>
+  <p>A private, free, open-source AI background remover and compositor.</p>
+  <p>
+    <a href="https://getclipo.vercel.app"><strong>Open the live demo</strong></a>
+    &nbsp;·&nbsp;
+    <a href="https://github.com/ItsNobodyX/Clipo/issues">Report a bug</a>
+    &nbsp;·&nbsp;
+    <a href="https://github.com/ItsNobodyX/Clipo/blob/main/LICENSE">Apache-2.0</a>
+  </p>
+  <p>
+    <a href="https://github.com/ItsNobodyX/Clipo/stargazers"><img src="https://img.shields.io/github/stars/ItsNobodyX/Clipo?style=social" alt="GitHub stars"></a>
+    <a href="https://github.com/ItsNobodyX/Clipo/network/members"><img src="https://img.shields.io/github/forks/ItsNobodyX/Clipo?style=social" alt="GitHub forks"></a>
+    <a href="https://github.com/ItsNobodyX/Clipo/issues"><img src="https://img.shields.io/github/issues/ItsNobodyX/Clipo?color=ffd400" alt="Open issues"></a>
+    <a href="https://github.com/ItsNobodyX/Clipo/blob/main/LICENSE"><img src="https://img.shields.io/github/license/ItsNobodyX/Clipo?color=ffd400" alt="Apache 2.0 license"></a>
+  </p>
+</div>
 
-**Remove any background. Right in your browser.**
+CLIPO runs image segmentation entirely on your device using WebAssembly. Your image is never uploaded: add a photo, remove its background, compose it over a transparent, solid, gradient, or custom background, then export a full-resolution PNG or JPEG.
 
-CLIPO is a free, open source AI background remover and compositor. It runs a segmentation model
-entirely on your device through WebAssembly: no uploads, no accounts, no watermarks, no per image
-fees. Add an image, cut out the subject, place it on a transparent, solid, gradient or custom
-background, and export a full resolution PNG or JPEG.
+| Original | Background removed | New background |
+|:---:|:---:|:---:|
+| ![Original photo before editing](assets/panel-original.webp) | ![Photo cutout on a transparent background](assets/panel-cutout.webp) | ![Cutout composited over a new background](assets/panel-restyled.webp) |
 
-[**Live demo**](https://getclipo.vercel.app) · [Report a bug](https://github.com/ItsNobodyX/Clipo/issues) · [About the author](https://github.com/ItsNobodyX)
-
-![CLIPO pipeline: original photo, cutout on transparency, and a restyled background](assets/pipeline-strip.webp)
+> If CLIPO is useful to you, consider giving the project a star. It helps others discover a privacy-first alternative.
 
 ---
 
@@ -26,6 +41,7 @@ background, and export a full resolution PNG or JPEG.
 - [SEO and metadata](#seo-and-metadata)
 - [Browser support](#browser-support)
 - [Privacy model](#privacy-model)
+- [Contributing](#contributing)
 - [Licence](#licence)
 - [Author and contact](#author-and-contact)
 
@@ -254,15 +270,25 @@ in [`NOTICE`](NOTICE).
 
 ## Contributing
 
-Issues and pull requests are welcome.
+Contributions of all kinds are welcome: bug reports, documentation improvements, accessibility fixes, and code changes. For larger changes, open an issue first so we can align on the approach before you invest time in implementation.
 
-1. Fork the repository and create a branch: `git checkout -b fix/model-download-error`.
-2. Keep the code dependency free: plain HTML, CSS and ES modules.
-3. Test in at least two engines (Chromium and Firefox or Safari), including a mobile viewport.
-4. Open a pull request describing the problem, the fix and how you verified it.
+### Report a bug
 
-Please report bugs with the browser, version, image dimensions and the exact message shown in the
-interface.
+[Open an issue](https://github.com/ItsNobodyX/Clipo/issues/new) and include, where relevant:
+
+- Browser and version, plus your operating system and device.
+- Image format and dimensions (please do not attach private or sensitive images).
+- The steps to reproduce the issue and the exact message shown in the interface.
+
+### Submit a change
+
+1. Fork the repository and create a focused branch, for example `git checkout -b fix/model-download-error`.
+2. Keep the app dependency-free: plain HTML, CSS, and ES modules.
+3. Make the smallest change that addresses the issue; preserve existing accessibility and privacy guarantees.
+4. Test the affected flow in at least two browser engines (Chromium, Firefox, or Safari), including a mobile viewport when relevant.
+5. Open a pull request with the reason for the change, a concise summary, and the browsers or checks used to verify it. Link the related issue if one exists.
+
+Please be respectful and constructive in issue discussions and reviews. By participating, you agree to follow the project licence and its contribution terms.
 
 ## Author and contact
 
